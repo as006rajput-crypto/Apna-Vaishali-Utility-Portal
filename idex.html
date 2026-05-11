@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Vaishali - Local Utility & Help Portal</title>
+    
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }
+        header { background: linear-gradient(135deg, #2c3e50, #34495e); color: white; padding: 40px 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 2.5rem; }
+        .container { padding: 20px; max-width: 1100px; margin: auto; }
+        .search-box { width: 100%; padding: 18px; margin-bottom: 30px; border-radius: 30px; border: 2px solid #ddd; font-size: 18px; box-sizing: border-box; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; border-top: 5px solid #2c3e50; }
+        .card:hover { transform: translateY(-10px); }
+        .card h3 { color: #e67e22; margin-top: 0; }
+        .btn { display: inline-block; background: #2c3e50; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; margin: 8px 4px; font-weight: bold; border: none; cursor: pointer; }
+        .btn-call { background: #27ae60; }
+        .btn-whatsapp { background: #25d366; }
+        footer { text-align: center; padding: 30px; background: #2c3e50; color: white; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Apna Vaishali Utility Portal</h1>
+    <p>Sari Suvidhayein, Ab Aapki Mutthi Mein</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="Service dhundein..." onkeyup="searchService()">
+
+    <div class="grid" id="serviceGrid">
+        
+        <div class="card">
+            <h3>Bihar Smart Connect</h3>
+            <p>Bijli bill aur Prepaid meter recharge ki jankari yahan se lein.</p>
+            <a href="https://www.nbpdcl.co.in/" target="_blank" class="btn">Website Pe Jayein</a>
+        </div>
+
+        <div class="card" style="border-top-color: #3498db;">
+            <h3>Banking & IFSC</h3>
+            <p>Local banks ke timing aur IFSC codes ki list dekhein.</p>
+            <a href="https://www.google.com/search?q=IFSC+codes+Bihar" target="_blank" class="btn">Detail Dekhein</a>
+        </div>
+
+        <div class="card" style="border-top-color: #c0392b;">
+            <h3>Emergency Help</h3>
+            <p>Police, Hospital aur Fire Brigade ko turant call karein.</p>
+            <a href="tel:100" class="btn">Call Police</a>
+        </div>
+
+        <div class="card" style="border-top-color: #27ae60;">
+            <h3>Direct Help Desk</h3>
+            <p>Koi dikkat ho? Hamein Call ya WhatsApp karein.</p>
+            <a href="tel:+917070858521" class="btn btn-call">Call Karein</a>
+            <a href="https://wa.me/917070858521" target="_blank" class="btn btn-whatsapp">WhatsApp Chat</a>
+        </div>
+
+        <div class="card" style="border-top-color: #f1c40f;">
+            <h3>Sarkari Yojana</h3>
+            <p>Nayi schemes aur registration links yahan payein.</p>
+            <a href="https://state.bihar.gov.in/" target="_blank" class="btn">Apply Karein</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p><strong>Apna Vaishali Startup &copy; 2026</strong></p>
+    <p>Founder: Aryan Chauhan</p>
+</footer>
+
+<script>
+    function searchService() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+            if (title.includes(input)) { cards[i].style.display = ""; } 
+            else { cards[i].style.display = "none"; }
+        }
+    }
+</script>
+
+</body>
+</html>
